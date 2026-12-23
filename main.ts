@@ -22,6 +22,15 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// StarDust Kart GP entry guard: fail loudly before copying if the game's page is missing,
+// so a broken checkout never produces a dossier that looks complete.
+const gamePage = join(here, 'game', 'index.html');
+if (!existsSync(gamePage)) {
+  console.error(`main.ts: StarDust Kart GP page not found at ${gamePage}`);
+  process.exit(1);
+}
+console.log('StarDust Kart GP: packaging game/, screenshots/ and dossier.json');
+
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });

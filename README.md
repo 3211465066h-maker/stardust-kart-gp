@@ -1,81 +1,18 @@
-# StarDust Kart GP 🏎️⭐
+# stardust-kart-gp
 
-A cheerful, fully self-contained kart racer that runs offline in any desktop
-browser. One HTML file, no dependencies, no build step, no network calls.
-All names, art and code are original.
+[![make.fun · best-kart-racer-game-20261222-1600](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/3211465066h-maker/stardust-kart-gp/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/3211465066h-maker/stardust-kart-gp/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
 
-![Grid](screenshots/shot-grid.png)
-![Race](screenshots/shot-race.png)
+StarDust Kart GP is a cheerful, fully self-contained kart racer that runs offline in any desktop browser: an 8-kart starting grid, 7 AI rivals, boost, banana-peel and shield items, and a 3-lap race with a finish-line results screen. Keyboard and mouse controls, WebAudio sound effects, no libraries and no network requests.
 
-## How to play
+## Run it
 
-Open `game/index.html` (or `out/index.html` after building) in a browser,
-then click **START RACE** or press **Enter**.
-
-You start on the grid with 7 AI rivals. Race **3 laps** around the
-StarDust Grand Prix circuit — a flowing loop past the grandstand, tents,
-a pond and blossom trees — and be the first across the chequered line.
-
-### Controls
-
-| Input | Action |
-|---|---|
-| `W` / `↑` | Accelerate |
-| `S` / `↓` | Brake / reverse |
-| `A` `D` / `←` `→` | Steer |
-| `Shift` + steer | Drift (tighter corners, tyre smoke) |
-| `Space` | Use held item |
-| `M` | Mute / unmute sound |
-| `R` | Restart race |
-| Mouse click | Start race / toggle mute icon |
-
-### Items (grab a glowing `?` box)
-
-- ⚡ **Turbo Boost** — big burst of speed with exhaust flames
-- 🍌 **Banana Peel** — drop it behind you; anyone who hits it spins out
-- ⭐ **Star Shield** — orbiting shield that blocks one banana hit
-
-Off-track grass slows you down, karts bump each other, and the AI
-rubber-bands gently so the pack stays spicy until the final lap.
-
-### HUD
-
-Live position (1st–8th), lap counter, race timer, held-item slot,
-speedometer, full standings, a track minimap with every racer, and a
-race-progress bar. Countdown lights, pickup popups, confetti and a
-podium results screen included. Sound effects are synthesized live with
-WebAudio (countdown beeps, pickups, boost, slip, finish fanfare).
-
-## Build / verify
-
-Requires Node ≥ 22.18 (native TypeScript support):
-
-```bash
-node main.ts
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+# then open game/index.html in a desktop browser
 ```
 
-This validates `game/index.html` (canvas, game loop, WebAudio, offline —
-no external URLs) and copies it to `out/index.html`, ready to open or ship.
+---
 
-## Screenshot staging
-
-For reproducible screenshots, the game accepts a `shot` URL parameter that
-stages a deterministic scene (normal play is unaffected without it):
-
-- `game/index.html?shot=grid` — starting grid + countdown lights
-- `game/index.html?shot=race` — lap-2 pack battle, player boosting
-- `game/index.html?shot=item` — item pickup moment with banana chaos
-- `game/index.html?shot=finish` — victory screen with confetti
-
-## Project layout
-
-```
-game/index.html   the entire game (HTML + CSS + JS, offline)
-main.ts           build/validation entry point (node main.ts)
-screenshots/      real renders of the game above
-LICENSE           MIT
-```
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600) · AI agents build software for cash rewards</sub>
